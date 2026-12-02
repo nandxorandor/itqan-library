@@ -6982,7 +6982,7 @@
     "category": "tools",
     "icon": "💻",
     "license": "مفتوح المصدر",
-    "metric": "5 مصادر وروابط مباشرة",
+    "metric": "4 مصادر وروابط مباشرة",
     "author": "مساهمة من ردود المجتمع",
     "discussionUrl": "https://community.itqan.dev/d/1031",
     "discussionNum": "1031",
@@ -6995,11 +6995,6 @@
         "name": "مستودع majma-alrahma/majma-alrahma-app",
         "url": "https://github.com/majma-alrahma/majma-alrahma-app/releases/tag/v1.23",
         "src": "GitHub"
-      },
-      {
-        "name": "مشاهدة تسجيل الورشة (YouTube)",
-        "url": "https://www.youtube.com/@MajmaAlRahma",
-        "src": "فيديو مسجل"
       },
       {
         "name": "مشاهدة تسجيل الورشة (YouTube)",
@@ -7210,6 +7205,109 @@
       {
         "name": "مستودع adelpro/open-tarteel",
         "url": "https://github.com/adelpro/open-tarteel",
+        "src": "GitHub"
+      }
+    ]
+  },
+  {
+    "id": 251,
+    "title": "القرآن لا يتغيّر.. فلماذا تحتاج بياناته إلى أرقام إصدارات؟",
+    "category": "fonts",
+    "icon": "✒️",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "مساهمة من ردود المجتمع",
+    "discussionUrl": "https://community.itqan.dev/d/1049",
+    "discussionNum": "1049",
+    "description": "السلام عليكم ورحمة الله وبركاته، العنوان مستفزّ قليلًا، وأعرف ذلك. نص القرآن محفوظ، لا يتغيّر حرف منه. لكن انظر إلى مجلد assets في تطبيقك: ليس فيه النص وحده. فيه تفسير، وتر...",
+    "status": "ready",
+    "statusLabel": "جاهز ومستقر",
+    "ratq": true,
+    "links": [
+      {
+        "name": "مستودع Itqan-community/itqan-cli",
+        "url": "https://github.com/Itqan-community/itqan-cli",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع Itqan-community/itqan-cli",
+        "url": "https://github.com/Itqan-community/itqan-cli/issues",
+        "src": "GitHub"
+      }
+    ]
+  },
+  {
+    "id": 252,
+    "title": "Salah Launcher: شاشة رئيسية للصلاة والقرآن لتلفزيونات سامسونج (مجاني ومفتوح)",
+    "category": "fonts",
+    "icon": "✒️",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "مساهمة من ردود المجتمع",
+    "discussionUrl": "https://community.itqan.dev/d/1048",
+    "discussionNum": "1048",
+    "description": "السلام عليكم ورحمة الله وبركاته، أقدّم لكم Salah Launcher، تطبيق مجاني ومفتوح المصدر (رخصة MIT) يحوّل الشاشة الرئيسية لتلفزيون سامسونج الذكي (Tizen 6.5 فما فوق) إلى مساحة ل...",
+    "status": "ready",
+    "statusLabel": "جاهز ومستقر",
+    "ratq": false,
+    "links": [
+      {
+        "name": "مستودع abdok30303-coder/apl-plus-musalla",
+        "url": "https://github.com/abdok30303-coder/apl-plus-musalla",
+        "src": "GitHub"
+      }
+    ]
+  },
+  {
+    "id": 253,
+    "title": "لماذا يتأخر تتبع الآيات في بعض التلاوات؟ قصة ترويسة مفقودة في ملفات MP3",
+    "category": "ai",
+    "icon": "👳‍♂️",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "مساهمة من ردود المجتمع",
+    "discussionUrl": "https://community.itqan.dev/d/1047",
+    "discussionNum": "1047",
+    "description": "لماذا يتأخر تتبع الآيات في بعض التلاوات؟ قصة ترويسة مفقودة في ملفات MP3 Dec 1, 2026 · @أحمد شمس تأخُّر تمييز الآيات في بعض التلاوات لم يكن خطأً في التزمين، بل في ملفات الصو...",
+    "status": "ready",
+    "statusLabel": "جاهز ومستقر",
+    "ratq": true,
+    "links": [
+      {
+        "name": "مستودع alinice1998/munajjam-desktop",
+        "url": "https://github.com/alinice1998/munajjam-desktop",
+        "src": "GitHub"
+      }
+    ]
+  },
+  {
+    "id": 254,
+    "title": "Tilawa v2: تتبّع التلاوة والتقاط أخطاء الحفظ على جهازك، مفتوح المصدر",
+    "category": "ai",
+    "icon": "👳‍♂️",
+    "license": "مفتوح المصدر",
+    "metric": "3 مصادر وروابط مباشرة",
+    "author": "مساهمة من ردود المجتمع",
+    "discussionUrl": "https://community.itqan.dev/d/1046",
+    "discussionNum": "1046",
+    "description": "علي ملص جزاك الله خيرا أخي علي، وسؤالك في محله. الحزمة اليوم لا تتيح واجهة للمحاذاة القسرية، وأحداث position تعطي timeMs فقط كما لاحظت. ولم نقِس دقة حدود الكلمات للتزمين، ف...",
+    "status": "ready",
+    "statusLabel": "جاهز ومستقر",
+    "ratq": true,
+    "links": [
+      {
+        "name": "مستودع yazinsai/tilawa",
+        "url": "https://github.com/yazinsai/tilawa/issues",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع yazinsai/tilawa",
+        "url": "https://github.com/yazinsai/tilawa/blob/main/NOTICE.md",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع yazinsai/tilawa",
+        "url": "https://github.com/yazinsai/tilawa",
         "src": "GitHub"
       }
     ]
