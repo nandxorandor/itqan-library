@@ -7296,7 +7296,7 @@
     "category": "ai",
     "icon": "👳‍♂️",
     "license": "مفتوح المصدر",
-    "metric": "3 مصادر وروابط مباشرة",
+    "metric": "4 مصادر وروابط مباشرة",
     "author": "مساهمة من ردود المجتمع",
     "discussionUrl": "https://community.itqan.dev/d/1046",
     "discussionNum": "1046",
@@ -7318,6 +7318,11 @@
       {
         "name": "مستودع yazinsai/tilawa",
         "url": "https://github.com/yazinsai/tilawa",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع adelpro/quranlm",
+        "url": "https://github.com/adelpro/quranlm",
         "src": "GitHub"
       }
     ]
@@ -7658,6 +7663,38 @@
         "name": "مشاهدة تسجيل الورشة (YouTube)",
         "url": "https://www.youtube.com/@HOLYQURAN-t4u",
         "src": "فيديو مسجل"
+      }
+    ]
+  },
+  {
+    "id": 267,
+    "title": "عرض مصحف ورش بالعدّ المدني على نسق مصحف دار المعرفة",
+    "category": "fonts",
+    "icon": "✒️",
+    "license": "مفتوح المصدر",
+    "metric": "3 مصادر وروابط مباشرة",
+    "author": "مساهمة من ردود المجتمع",
+    "discussionUrl": "https://community.itqan.dev/d/1078",
+    "discussionNum": "1078",
+    "description": "‏شكرًا لك على السؤال والاقتراحين. جمعنا في إعداد تخطيط مصحف دار المعرفة بين بيانات رقمية متاحة مسبقًا ، و معالجة آلية لصور الصفحات ، و مراجعة يدوية . ‏البيانات الرقمية . بد...",
+    "status": "ready",
+    "statusLabel": "جاهز ومستقر",
+    "ratq": false,
+    "links": [
+      {
+        "name": "مستودع Farouk-Idhemmou/qcf1-warsh-madani-reader",
+        "url": "https://github.com/Farouk-Idhemmou/qcf1-warsh-madani-reader/blob/main/data/warsh_qcf1_line_corrections.json",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع Farouk-Idhemmou/qcf1-warsh-madani-reader",
+        "url": "https://github.com/Farouk-Idhemmou/qcf1-warsh-madani-reader",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع Farouk-Idhemmou/qcf1-warsh-madani-reader#demo-pages",
+        "url": "https://github.com/Farouk-Idhemmou/qcf1-warsh-madani-reader#demo-pages",
+        "src": "GitHub"
       }
     ]
   }
