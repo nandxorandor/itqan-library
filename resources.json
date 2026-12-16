@@ -7868,7 +7868,7 @@
     "category": "fonts",
     "icon": "✒️",
     "license": "مفتوح المصدر",
-    "metric": "مورد تقني معتمد",
+    "metric": "3 مصادر وروابط مباشرة",
     "author": "مساهمة من ردود المجتمع",
     "discussionUrl": "https://community.itqan.dev/d/1108",
     "discussionNum": "1108",
@@ -7885,6 +7885,11 @@
       {
         "name": "مستودع Itqan-community/siwar-explorer",
         "url": "https://github.com/Itqan-community/siwar-explorer",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع orgs/Itqan-community",
+        "url": "https://github.com/orgs/Itqan-community/projects/14",
         "src": "GitHub"
       }
     ]
@@ -7907,6 +7912,50 @@
       {
         "name": "مستودع Golden-Quran/tasmee-engine",
         "url": "https://github.com/Golden-Quran/tasmee-engine",
+        "src": "GitHub"
+      }
+    ]
+  },
+  {
+    "id": 277,
+    "title": "اكتشف الناشر خطأً في تفسير يعمل به تطبيقك منذ سنة.. ماذا الآن؟",
+    "category": "fonts",
+    "icon": "✒️",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "مساهمة من ردود المجتمع",
+    "discussionUrl": "https://community.itqan.dev/d/1119",
+    "discussionNum": "1119",
+    "description": "السلام عليكم ورحمة الله وبركاته، تخيّل هذا: ناشرٌ نشر تفسيرًا، وأنت نزّلته قبل سنة ووضعته في تطبيقك، وهو اليوم على هواتف آلاف الناس. ثم يكتشف الناشر خطأً فيه: كلمة سقطت من ...",
+    "status": "ready",
+    "statusLabel": "جاهز ومستقر",
+    "ratq": true,
+    "links": [
+      {
+        "name": "مستودع Itqan-community/quran-pm",
+        "url": "https://github.com/Itqan-community/quran-pm/issues",
+        "src": "GitHub"
+      }
+    ]
+  },
+  {
+    "id": 278,
+    "title": "اختبار أعمى: هل تلاحظون فرق الـ Skill في تطوير واجهات التطبيقات القرآنية؟",
+    "category": "ai",
+    "icon": "👳‍♂️",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "مساهمة من ردود المجتمع",
+    "discussionUrl": "https://community.itqan.dev/d/1117",
+    "discussionNum": "1117",
+    "description": "كل من يبني واجهات بالذكاء الاصطناعي يسمع كثيرًا عن أهمية كتابة Skill مخصّصة لضبط التصميم وتجربة الاستخدام، لكن السؤال العملي: هل تصنع الـ Skill فرقًا واضحًا فعلًا يلاحظه ال...",
+    "status": "ready",
+    "statusLabel": "جاهز ومستقر",
+    "ratq": true,
+    "links": [
+      {
+        "name": "مستودع alinice1998/quran-ui-ab-test",
+        "url": "https://github.com/alinice1998/quran-ui-ab-test",
         "src": "GitHub"
       }
     ]
