@@ -7959,5 +7959,71 @@
         "src": "GitHub"
       }
     ]
+  },
+  {
+    "id": 279,
+    "title": "مكالمة صوتية حية ممتعة مع عائلة تعشق الحديث عن القرآن .. للكبار وللصغار",
+    "category": "ai",
+    "icon": "👳‍♂️",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "مساهمة من ردود المجتمع",
+    "discussionUrl": "https://community.itqan.dev/d/1126",
+    "discussionNum": "1126",
+    "description": "السلام عليكم ورحمة الله وبركاته.... استكمالاً لتجربتي السابقة ( قرين الخير: نموذج أولي مفتوح المصدر .. أجر ينتظر من يكمله ) ، أضع بين أيديكم اليوم تجربة تفاعلية جديدة مفتوح...",
+    "status": "beta",
+    "statusLabel": "تجريبي قيد التطوير",
+    "ratq": true,
+    "links": [
+      {
+        "name": "مستودع nandxorandor/itqan-wallet",
+        "url": "https://github.com/nandxorandor/itqan-wallet/tree/main/qareen-2",
+        "src": "GitHub"
+      }
+    ]
+  },
+  {
+    "id": 280,
+    "title": "العنوان لموضوعات القرآن: التفصيل الموضوعي من تطبيق «مبين» إلى بيانات مفتوحة",
+    "category": "fonts",
+    "icon": "✒️",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "مساهمة من ردود المجتمع",
+    "discussionUrl": "https://community.itqan.dev/d/1123",
+    "discussionNum": "1123",
+    "description": "العنوان لموضوعات القرآن: التفصيل الموضوعي من تطبيق «مبين» إلى بيانات مفتوحة مقدمة بسم الله والحمد لله والصلاة والسلام على رسول الله وبعد: فإن السورة في القرآن الكريم ليست آ...",
+    "status": "ready",
+    "statusLabel": "جاهز ومستقر",
+    "ratq": true,
+    "links": [
+      {
+        "name": "مستودع ashamsITQAN/unwan",
+        "url": "https://github.com/ashamsITQAN/unwan",
+        "src": "GitHub"
+      }
+    ]
+  },
+  {
+    "id": 281,
+    "title": "كم مرة احتجت لآية ولم تستحضر لفظها... ثم إنتهيت بقول \"بما معناه\"؟؟",
+    "category": "fonts",
+    "icon": "✒️",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "مساهمة من ردود المجتمع",
+    "discussionUrl": "https://community.itqan.dev/d/1122",
+    "discussionNum": "1122",
+    "description": "السلام عليكم ورحمة الله وبركاته... كم مرة مرت عليك لحظة في نقاش أو كتابة أو درس وأردت الاستشهاد بآية قرآنية تتذكر معناها فقط، ولأن القرآن لا يصح أن يقال إلا بلفظه الدقيق تم...",
+    "status": "beta",
+    "statusLabel": "تجريبي قيد التطوير",
+    "ratq": true,
+    "links": [
+      {
+        "name": "مستودع nandxorandor/itqan-wallet",
+        "url": "https://github.com/nandxorandor/itqan-wallet/tree/main/bima-manah",
+        "src": "GitHub"
+      }
+    ]
   }
 ]
