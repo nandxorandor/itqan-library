@@ -238,6 +238,75 @@ def backfill_missing_dates(existing):
     print(f"Date backfill complete: populated {filled} dates ({len(missing)} unavailable/deleted discussions).")
     return filled
 
+PLACEHOLDER_AUTHORS = {"", "مساهمة من ردود المجتمع", "عضو في مجتمع إتقان"}
+
+def extract_author_from_user_attrs(attrs):
+    if not attrs or not isinstance(attrs, dict):
+        return ""
+    name = (attrs.get("displayName") or attrs.get("username") or "").strip()
+    return name
+
+def backfill_missing_authors(existing):
+    """
+    Safely replaces placeholder authors (e.g. 'مساهمة من ردود المجتمع') on existing resources
+    with the real member displayName/username from community.itqan.dev without modifying any other field.
+    """
+    missing = {
+        str(item.get("discussionNum")): item
+        for item in existing
+        if item.get("discussionNum") and (item.get("author") or "").strip() in PLACEHOLDER_AUTHORS
+    }
+    if not missing:
+        return 0
+
+    print(f"Backfilling real member names for {len(missing)} resources from Itqan Community...")
+    filled = 0
+
+    offset = 0
+    max_pages = 40
+    for _ in range(max_pages):
+        if not missing:
+            break
+        payload = api_get(f"{BASE_DISCUSSIONS_API}?include=user&sort=-createdAt&page[limit]=50&page[offset]={offset}")
+        if not payload or not payload.get("data"):
+            break
+        users_by_id = {
+            str(inc["id"]): extract_author_from_user_attrs(inc.get("attributes"))
+            for inc in payload.get("included", []) if inc.get("type") == "users"
+        }
+        batch = payload.get("data", [])
+        for disc in batch:
+            did = str(disc.get("id", ""))
+            if did in missing:
+                user_rel = disc.get("relationships", {}).get("user", {}).get("data") or {}
+                uid = str(user_rel.get("id", "")) if user_rel else ""
+                author_name = users_by_id.get(uid, "")
+                if author_name:
+                    missing[did]["author"] = author_name
+                    del missing[did]
+                    filled += 1
+        if len(batch) < 50:
+            break
+        offset += 50
+
+    for did, item in list(missing.items()):
+        fetched = api_get(f"{BASE_DISCUSSIONS_API}/{did}")
+        if fetched and "data" in fetched:
+            users_by_id = {
+                str(inc["id"]): extract_author_from_user_attrs(inc.get("attributes"))
+                for inc in fetched.get("included", []) if inc.get("type") == "users"
+            }
+            user_rel = fetched["data"].get("relationships", {}).get("user", {}).get("data") or {}
+            uid = str(user_rel.get("id", "")) if user_rel else ""
+            author_name = users_by_id.get(uid, "")
+            if author_name:
+                item["author"] = author_name
+                del missing[did]
+                filled += 1
+
+    print(f"Author backfill complete: populated {filled} member names ({len(missing)} unavailable/deleted accounts).")
+    return filled
+
 def save_resources(data):
     with open(RESOURCES_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
@@ -598,9 +667,16 @@ def scan_and_update(run_health_check=True):
     # Catches links posted in replies, embeds, and comments
     # -------------------------------------------------------------
     print("Stage 1: Scanning latest community replies and comments for resource links...")
-    posts_payload = api_get(f"{BASE_POSTS_API}?sort=-createdAt&page[limit]=100&include=discussion,user")
+    posts_payload = api_get(f"{BASE_POSTS_API}?sort=-createdAt&page[limit]=100&include=discussion,discussion.user,user")
     if posts_payload and "data" in posts_payload:
-        included = {item['id']: item for item in posts_payload.get('included', [])}
+        included_discussions = {
+            str(item["id"]): item
+            for item in posts_payload.get("included", []) if item.get("type") == "discussions"
+        }
+        included_users = {
+            str(item["id"]): extract_author_from_user_attrs(item.get("attributes"))
+            for item in posts_payload.get("included", []) if item.get("type") == "users"
+        }
         for post in posts_payload.get("data", []):
             content = post.get("attributes", {}).get("contentHtml", "")
             links = extract_links_from_text(content)
@@ -628,10 +704,13 @@ def scan_and_update(run_health_check=True):
                     target_item["metric"] = f"{len(target_item['links'])} مصادر وروابط مباشرة"
             else:
                 # If a post has high-value links in an untracked discussion, fetch discussion and create card!
-                disc_info = included.get(disc_id)
+                disc_info = included_discussions.get(disc_id)
                 disc_title = disc_info.get("attributes", {}).get("title", "") if disc_info else ""
                 disc_date = extract_date_str(disc_info.get("attributes", {}).get("createdAt", "")) if disc_info else ""
-                if not disc_title or not disc_date:
+                disc_user_rel = (disc_info.get("relationships", {}).get("user", {}).get("data") or {}) if disc_info else {}
+                author_name = included_users.get(str(disc_user_rel.get("id", "")), "") if disc_user_rel else ""
+
+                if not disc_title or not disc_date or not author_name:
                     fetched_disc = api_get(f"{BASE_DISCUSSIONS_API}/{disc_id}")
                     if fetched_disc and "data" in fetched_disc:
                         f_attrs = fetched_disc["data"].get("attributes", {})
@@ -639,13 +718,25 @@ def scan_and_update(run_health_check=True):
                             disc_title = f_attrs.get("title", "")
                         if not disc_date:
                             disc_date = extract_date_str(f_attrs.get("createdAt", ""))
+                        if not author_name:
+                            f_users = {
+                                str(inc["id"]): extract_author_from_user_attrs(inc.get("attributes"))
+                                for inc in fetched_disc.get("included", []) if inc.get("type") == "users"
+                            }
+                            f_user_rel = fetched_disc["data"].get("relationships", {}).get("user", {}).get("data") or {}
+                            author_name = f_users.get(str(f_user_rel.get("id", "")), "") if f_user_rel else ""
+                if not author_name:
+                    post_user_rel = post.get("relationships", {}).get("user", {}).get("data") or {}
+                    author_name = included_users.get(str(post_user_rel.get("id", "")), "") if post_user_rel else ""
+                if not author_name:
+                    author_name = "عضو في مجتمع إتقان"
                 if not disc_date:
                     disc_date = extract_date_str(post.get("attributes", {}).get("createdAt", ""))
                 
                 if disc_title and not any(bad in disc_title for bad in EXCLUDE_TITLE_KEYWORDS):
                     analysis = ai_classify_and_summarize(disc_title, content, links)
                     st_val, st_lbl, is_ratq_val = determine_status_and_ratq(
-                        disc_title, content, analysis.get("category", "tools"), links, "مساهمة من ردود المجتمع"
+                        disc_title, content, analysis.get("category", "tools"), links, author_name
                     )
                     new_item = {
                         "id": len(existing) + 1,
@@ -654,7 +745,7 @@ def scan_and_update(run_health_check=True):
                         "icon": analysis.get("icon", "💻"),
                         "license": "مفتوح المصدر",
                         "metric": analysis.get("metric", f"{len(links)} روابط فحص وتحميل مباشرة"),
-                        "author": "مساهمة من ردود المجتمع",
+                        "author": author_name,
                         "discussionUrl": f"https://community.itqan.dev/d/{disc_id}",
                         "discussionNum": disc_id,
                         "date": disc_date,
@@ -667,7 +758,7 @@ def scan_and_update(run_health_check=True):
                     existing.append(new_item)
                     existing_by_num[disc_id] = new_item
                     new_count += 1
-                    print(f"  [+] Discovered from reply: #{disc_id} ({disc_title[:35]}) -> {new_item['category']}")
+                    print(f"  [+] Discovered from reply: #{disc_id} ({disc_title[:35]}) by {author_name} -> {new_item['category']}")
 
     # -------------------------------------------------------------
     # Stage 2: Discussions Scanner (/api/discussions)
@@ -710,6 +801,11 @@ def scan_and_update(run_health_check=True):
             if disc_id in existing_by_num:
                 if disc_date and not existing_by_num[disc_id].get("date"):
                     existing_by_num[disc_id]["date"] = disc_date
+                if (existing_by_num[disc_id].get("author") or "").strip() in PLACEHOLDER_AUTHORS:
+                    u_rel = disc.get("relationships", {}).get("user", {}).get("data") or {}
+                    real_author = users_by_id.get(u_rel.get("id")) if u_rel else ""
+                    if real_author:
+                        existing_by_num[disc_id]["author"] = real_author.strip()
                 continue
             if disc_id in seen_discussions:
                 continue
@@ -780,8 +876,9 @@ def scan_and_update(run_health_check=True):
                 new_count += 1
                 print(f"  [+] Curated and added: {title[:40]} (#{disc_id}) -> {new_item['category']}")
 
-    # Ensure all items have their exact publication date populated
+    # Ensure all items have their exact publication date and real member name populated
     backfill_missing_dates(existing)
+    backfill_missing_authors(existing)
 
     # -------------------------------------------------------------
     # Stage 3: Health Check & Dead Link Pruning
@@ -817,6 +914,10 @@ if __name__ == "__main__":
     if "--backfill-dates-only" in sys.argv:
         items = load_existing()
         backfill_missing_dates(items)
+        save_resources(items)
+    elif "--backfill-authors-only" in sys.argv:
+        items = load_existing()
+        backfill_missing_authors(items)
         save_resources(items)
     elif "--reclassify-only" in sys.argv:
         items = load_existing()
