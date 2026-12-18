@@ -8,7 +8,7 @@ for new datasets, models, tools, papers, and recorded workshops/sessions, and au
 Features:
 - Parallel Link Health Checker (ThreadPoolExecutor with HEAD/GET verification to eliminate 404/410 broken links)
 - Resilient 3-Tier Fallback Engine:
-  - Tier 1: Google Gemini 1.5 Flash (AI Semantic Classification & Summarization)
+  - Tier 1: Google Gemini 2.5 Flash-Lite (AI Semantic Classification & Summarization)
   - Tier 2: Groq Llama-3.3-70B / OpenRouter (Secondary AI Backup if Gemini is rate-limited or fails)
   - Tier 3: Deterministic Rule-Based & Heuristic Engine (Zero-AI, Zero-cost, 100% offline & keyless)
 - Auto-embedding into index.html for zero-latency standalone execution.
@@ -322,37 +322,102 @@ def extract_links_from_text(text):
         verified.append({"name": name, "url": u, "src": src})
     return verified
 
-def rule_based_classify_and_summarize(title, content):
+def rule_based_classify_and_summarize(title, content, links=None):
     """
-    Tier 3 Fallback: Deterministic Rule-Based & Heuristic Engine.
-    Zero-AI, zero-key, executes in milliseconds with zero dependencies.
+    Tier 3 Fallback: Title-prioritized, high-precision rule-based classifier.
+    Strictly avoids broad false triggers like bare 'نموذج' (demo/LLM), 'خط' (خطأ/خطوة),
+    or bare 'youtube.com' (short app demos).
     """
-    title_and_text = (title + " " + content).lower()
+    t_low = (title or "").lower()
+    c_low = re.sub(r'<[^>]+>', ' ', content or "").lower()
+    text = t_low + " " + c_low[:600]
+    urls_str = " ".join(l.get("url", "").lower() for l in (links or []))
+
     category = "tools"
     icon = "💻"
-    
-    # Priority 1: Workshops & Recorded Sessions
-    if any(w in title_and_text for w in ["ورشة", "ملخص ورشة", "لقاء تفاعلي", "تسجيل الورشة", "جلسة تفاعلية", "youtube.com/watch", "youtu.be"]):
+
+    # Priority 1: Genuine Workshops, Lectures, Meetups & AMA Sessions (title-driven!)
+    workshop_title_kw = [
+        "ورشة", "ملخص ورشة", "محاضرة", "جلسة تقنية", "جلسة تفاعلية",
+        "لقاء تفاعلي", "ملتقى إتقان", "اسألني ما تشاء", "ama", "بودكاست",
+        "مؤتمر الذكاء الاصطناعي", "مقطع فيديو"
+    ]
+    if any(w in t_low for w in workshop_title_kw) and not any(w in t_low for w in ["منصة خطيب", "مقترحٌ مفتوح لمعيار", "تقرير ختامي"]):
         category = "workshops"
         icon = "📺"
-    # Priority 2: Recitation AI Models
-    elif any(w in title_and_text for w in ["huggingface.co/models", "نموذج", "whisper", "zipformer", "tajweedformer", "تسميع"]):
-        category = "ai"
-        icon = "👳‍♂️"
-    # Priority 3: Audio Corpora & Reciter Datasets
-    elif any(w in title_and_text for w in ["archive.org", "حزمة صوت", "تسجيلات", "تلاوات", "corpus", "dataset", "everyayah"]):
-        category = "audio"
-        icon = "🔊"
-    # Priority 4: Fonts & Mushaf Assets
-    elif any(w in title_and_text for w in ["خط", "رسم عثماني", "مصحف", "ttf", "woff2", "svg", "مصحف المدينة"]):
-        category = "fonts"
-        icon = "✒️"
-    # Priority 5: Research & Standards
-    elif any(w in title_and_text for w in ["arxiv", "paper", "ورقة بحثية", "دراسة", "معيار", "معايير"]):
+
+    # Priority 2: Research, Standards, Specifications, Benchmarks, Whitepapers & Licenses
+    elif (
+        any(w in t_low for w in [
+            "ورقة بيضاء", "الورقة البيضاء", "دراسة معيارية", "الأوراق العلمية", "أوراق علمية",
+            "تقرير ختامي", "مواضيع بحثية", "رخصة وقف", "waqf-dpl", "waqfdpl",
+            "معيار", "معايير", "specification", "qusx", "arxiv",
+            "iqra'eval", "iqra’eval", "لماذا تحتاج بياناته إلى أرقام إصدارات",
+            "دليل عملي لتحويل مشروعك", "دليل تحرير أرامكو", "دليل المطور القرآني",
+            "التحدي الخفي أمام أنظمة التعرف الصوتي"
+        ])
+        and not any(w in t_low for w in ["أداة لتجهيز", "تحويل whisper"])
+    ):
         category = "research"
         icon = "📚"
 
-    clean_desc = re.sub(r'<[^>]+>', ' ', content)
+    # Priority 3: Quran Recitation / ASR / Tajweed ML Models & Verification Engines ONLY
+    elif (
+        any(w in t_low for w in [
+            "tajweedformer", "zipformer", "sawt", "muaalem", "المعلم القرآني", "fastconformer",
+            "tarteel whisper", "tarteel ai clone", "aras2p", "burhanai", "cohere quranic",
+            "تسميع", "تصحيح التلاوة", "تصحّح النطق", "تتبع التلاوة", "تتبّع التلاوة",
+            "تتبع التلاوه", "مصحح التلاوة", "مصحح تلاوة", "تعرف الصوتي على التلاوة",
+            "تعرف الصوتي على القرآن", "كشف اللحن", "كشف أخطاء التلاوة", "محلل فونيم",
+            "tilawa", "تلاوة v", "تلاوة 2", "المُقرئ", "محفوظ:", "موديل ترتيل", "موديل الخاص ب quranlab",
+            "تحويل الصوت إلى قرآن", "تقويم النطق", "تلاوة القرآن عند السماع",
+            "recite2text", "اللحن الجلي", "نموذج للتعرف الصوتي"
+        ])
+        or "fastconformer" in c_low[:220]
+        or (
+            ("huggingface.co/quran-lab" in urls_str or "whisper" in t_low)
+            and not any(w in t_low for w in ["ورشة", "دراسة معيارية", "ورقة waraqa", "ocr", "منافسة لتطبيق"])
+        )
+    ) and not any(w in t_low for w in ["مصادر بيانات", "منافسة لتطبيق"]):
+        category = "ai"
+        icon = "👳‍♂️"
+
+    # Priority 4: Audio Corpora, Recitations, Timing & Structured Open Quran Datasets
+    elif any(w in t_low for w in [
+        "حزم تسجيلات", "تسجيلات ورش", "تسجيلات صوتية", "تلاوات", "مجموعة بيانات", "داتا سيت", "dataset",
+        "بيانات القراءات", "everyayah", "mp3quran", "أرشيف تلاوات", "مشروع تحبير", "مشروع qua",
+        "قراءات العشر", "بيانات مفتوحة", "العنوان لموضوعات القرآن", "فهرس مواضيع القرآن",
+        "مكونة «فهرس»", "قاعدة بيانات", "مصدر نصي موثوق", "ملفات صوتي", "اصوات الأذان",
+        "أصوات الأذان", "مصادر الصوتيات", "مصادر بيانات مفتوحة", "نجمع تسجيلات صوتية",
+        "ترجمة معاني القرآن", "word-by-word english audio", "mp3 لليوتيوب",
+        "المصحف المرتل الجديد للشيخ", "توحيد التلاوات وبيانات التزمين", "متشابهات القرآن"
+    ]) and not any(w in t_low for w in [
+        "موقع تلاوات |", "مولد فيديوهات", "تقطيع التلاوات",
+        "munajjam", "منجّم", "منجم", "رفيق تلاوة", "راديو التلاوات",
+        "ترويسة مفقودة", "مصحف القراءات"
+    ]):
+        category = "audio"
+        icon = "🔊"
+
+    # Priority 5: Quranic Fonts, Uthmani Script Rendering & Mushaf Page Packages ONLY
+    elif any(w in t_low for w in [
+        "خط الأميري", "خطوط المصحف", "خطوط صفحات", "خطوط القرآن", "خطوط ورش", "خطوط ومصاحف",
+        "الخطوط القرآنية", "خط المصحف", "digitalkhatt", "kfgqpc", "الرسم العثماني",
+        "مصحف برواية", "مصحف عماد", "مصحف العماد", "مصحف 13", "مصحف المدينة", "المصحف المدني",
+        "المصحف الذكي", "مصحفك التفاعلي", "مصحف التدبر", "مصحف القراءات", "مصحف إلكتروني",
+        "مصحف الكتروني", "مصحف مرئي", "مصحف معلّم", "قارئ مصحف", "عرض المصحف",
+        "open quran view", "quran engine", "quran-engine", "qcf_quran", "qvp",
+        "ayah-markers", "mushafdatabase", "svg بدل png", "صفحات المصحف"
+    ]) and not any(w in t_low for w in ["مهارة ذكاء اصطناعي", "skill"]):
+        category = "fonts"
+        icon = "✒️"
+
+    # Priority 6: Software, Apps, Libraries, Search Engines, Aligners, OCR, MCP & Tools
+    else:
+        category = "tools"
+        icon = "💻"
+
+    clean_desc = re.sub(r'<[^>]+>', ' ', content or "")
     clean_desc = re.sub(r'\s+', ' ', clean_desc).strip()
     if len(clean_desc) > 175:
         clean_desc = clean_desc[:172] + "..."
@@ -369,15 +434,22 @@ def rule_based_classify_and_summarize(title, content):
 def ai_classify_and_summarize(title, content, links):
     """
     3-Tier Resilient Fallback Architecture:
-    - Tier 1: Google Gemini 1.5 Flash (via native REST)
+    - Tier 1: Google Gemini 2.5 Flash-Lite (via native REST)
     - Tier 2: Groq Llama 3.3 (via native REST)
-    - Tier 3: Deterministic Rule-Based Engine (Zero-AI fallback)
+    - Tier 3: Deterministic High-Precision Rule-Based Engine (Zero-AI fallback)
     """
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
 
-    prompt = f"""أنت خبير في تقنيات القرآن الكريم مفتوحة المصدر لمجتمع إتقان.
-المطلوب تحليل الموضوع التالي وتصنيفه وتلخيصه بدقة:
+    prompt = f"""أنت خبير في تصنيف تقنيات القرآن الكريم مفتوحة المصدر لمجتمع إتقان.
+صنّف الموضوع التالي بدقة صارمة ضمن أحد الأقسام الستة فقط:
+- "ai": حصراً نماذج التعرف الصوتي على القرآن وتصحيح التلاوة والتجويد (ASR / Tajweed / Whisper / Zipformer / TajweedFormer / Muaalem / Tilawa). لا تضع هنا أدوات OCR أو محركات البحث النصي أو تطبيقات الدردشة أو المهارات العامة!
+- "audio": حزم البيانات المفتوحة، التسجيلات الصوتية للتلاوات، قوائم التوقيت، قواعد البيانات النصية والموضوعية، وواجهات الصوتيات.
+- "fonts": خطوط المصحف والرسم العثماني، حزم صفحات المصحف (SVG/PNG/QCF)، ومكونات عرض المصحف.
+- "tools": البرمجيات، التطبيقات القرآنية، محركات البحث، أدوات التزمين والمزامنة (منجم/رقيم/ميقات)، أدوات OCR، خوادم MCP، المهارات، والمكتبات البرمجية.
+- "research": الأوراق العلمية، المعايير والمواصفات القياسية (مثل مرقوم وQUSX)، التراخيص (Waqf-DPL)، الدراسات المعيارية، وتقارير المؤتمرات.
+- "workshops": الورش التدريبية، المحاضرات، الجلسات التقنية، الملتقيات، واللقاءات المسجلة (وليس مجرد فيديو تعريفي لتطبيق).
+
 العنوان: {title}
 المحتوى: {content[:1000]}
 الروابط المستخرجة: {[l['url'] for l in links]}
@@ -392,7 +464,7 @@ def ai_classify_and_summarize(title, content, links):
     # --- Tier 1: Google Gemini API ---
     if gemini_key:
         try:
-            gemini_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={gemini_key}"
+            gemini_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key={gemini_key}"
             req_data = {
                 "contents": [{"parts": [{"text": prompt}]}],
                 "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}
@@ -460,7 +532,7 @@ def ai_classify_and_summarize(title, content, links):
             print(f"    [Notice] Groq Tier 2 failed: {e}. Switching to Tier 3 Rule-Engine...", file=sys.stderr)
 
     # --- Tier 3: Deterministic Rule-Based Fallback (Zero-AI) ---
-    return rule_based_classify_and_summarize(title, content)
+    return rule_based_classify_and_summarize(title, content, links)
 
 def clean_and_verify_all_resources(existing):
     """
@@ -578,8 +650,8 @@ def scan_and_update(run_health_check=True):
                     new_item = {
                         "id": len(existing) + 1,
                         "title": disc_title,
-                        "category": analysis.get("category", "workshops" if any(l["src"] == "فيديو مسجل" for l in links) else "tools"),
-                        "icon": analysis.get("icon", "📺" if any(l["src"] == "فيديو مسجل" for l in links) else "💻"),
+                        "category": analysis.get("category", "tools"),
+                        "icon": analysis.get("icon", "💻"),
                         "license": "مفتوح المصدر",
                         "metric": analysis.get("metric", f"{len(links)} روابط فحص وتحميل مباشرة"),
                         "author": "مساهمة من ردود المجتمع",
@@ -677,8 +749,8 @@ def scan_and_update(run_health_check=True):
                 # Classify and summarize using the Resilient Fallback Engine
                 analysis = ai_classify_and_summarize(title, content, links)
 
-                # If it's a workshop topic with YouTube links, force workshops category
-                if is_workshop_topic or any(l["src"] == "فيديو مسجل" for l in links):
+                # Only force workshops when the title itself genuinely denotes a workshop/lecture/meetup
+                if is_workshop_topic and "منصة خطيب" not in title:
                     analysis["category"] = "workshops"
                     analysis["icon"] = "📺"
                     analysis["metric"] = "ورشة تقنية مسجلة"
@@ -720,10 +792,35 @@ def scan_and_update(run_health_check=True):
     save_resources(existing)
     print(f"Sync & Health Check complete: Curated {len(existing)} active resources.")
 
+def reclassify_existing_resources(items):
+    """
+    Safely re-evaluates ONLY 'category' and 'icon' across all existing resources
+    using the high-precision rule engine, preserving all 286+ items, IDs, dates,
+    descriptions, links, status, and ratq flags untouched.
+    """
+    moved = 0
+    for item in items:
+        res = rule_based_classify_and_summarize(
+            item.get("title", ""),
+            item.get("description", ""),
+            item.get("links", [])
+        )
+        if item.get("category") != res["category"] or item.get("icon") != res["icon"]:
+            if item.get("category") != res["category"]:
+                moved += 1
+            item["category"] = res["category"]
+            item["icon"] = res["icon"]
+    print(f"Reclassification complete: updated {moved} resources across {len(items)} total items.")
+    return moved
+
 if __name__ == "__main__":
     if "--backfill-dates-only" in sys.argv:
         items = load_existing()
         backfill_missing_dates(items)
+        save_resources(items)
+    elif "--reclassify-only" in sys.argv:
+        items = load_existing()
+        reclassify_existing_resources(items)
         save_resources(items)
     else:
         scan_and_update()
