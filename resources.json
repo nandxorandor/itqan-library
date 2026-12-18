@@ -7301,7 +7301,7 @@
     "category": "ai",
     "icon": "👳‍♂️",
     "license": "مفتوح المصدر",
-    "metric": "4 مصادر وروابط مباشرة",
+    "metric": "5 مصادر وروابط مباشرة",
     "author": "مساهمة من ردود المجتمع",
     "discussionUrl": "https://community.itqan.dev/d/1046",
     "discussionNum": "1046",
@@ -7328,6 +7328,11 @@
       {
         "name": "مستودع adelpro/quranlm",
         "url": "https://github.com/adelpro/quranlm",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع yazinsai/tilawa",
+        "url": "https://github.com/yazinsai/tilawa/blob/main/docs/model-card.md",
         "src": "GitHub"
       }
     ]
@@ -8022,6 +8027,136 @@
       {
         "name": "مستودع nandxorandor/itqan-wallet",
         "url": "https://github.com/nandxorandor/itqan-wallet/tree/main/bima-manah",
+        "src": "GitHub"
+      }
+    ]
+  },
+  {
+    "id": 282,
+    "title": "تلاوة v5 | تطبيقات قرآن تصحّح النطق والتجويد على جهاز القارئ، بلا إنترنت",
+    "category": "ai",
+    "icon": "👳‍♂️",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "مساهمة من ردود المجتمع",
+    "discussionUrl": "https://community.itqan.dev/d/1129",
+    "discussionNum": "1129",
+    "description": "السلام عليكم ورحمة الله وبركاته، إخواني وأخواتي في مجتمع إتقان، تقبّل الله منكم ونفع بكم. لو قرأ أحدنا «ٱلْحَمْدُ لِلَّهِ» ففتح الدال بدل أن يضمّها، فيمكن للإصدار الخامس من...",
+    "status": "ready",
+    "statusLabel": "جاهز ومستقر",
+    "ratq": true,
+    "links": [
+      {
+        "name": "مستودع yazinsai/tilawa",
+        "url": "https://github.com/yazinsai/tilawa",
+        "src": "GitHub"
+      }
+    ]
+  },
+  {
+    "id": 283,
+    "title": "دعوة للمختصين الشرعيين والتقنيين: رخصة وقف الرقمية العامة WaqfDPL 1.0",
+    "category": "tools",
+    "icon": "💻",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "مساهمة من ردود المجتمع",
+    "discussionUrl": "https://community.itqan.dev/d/460",
+    "discussionNum": "460",
+    "description": "السلام عليكم ورحمة الله وبركاته، بفضل الله وتوفيقه، انتقلت الرخصة من طور المسودة إلى الإصدار الأول الرسمي: Waqf-DPL 1.0، ونشرنا تفاصيل الإطلاق الكاملة في هذا الموضوع الجديد...",
+    "status": "beta",
+    "statusLabel": "تجريبي قيد التطوير",
+    "ratq": true,
+    "links": [
+      {
+        "name": "مستودع WaqfTech/Waqf-license",
+        "url": "https://github.com/WaqfTech/Waqf-license/blob/main/AGENTS.md",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع WaqfTech/Waqf-license",
+        "url": "https://github.com/WaqfTech/Waqf-license",
+        "src": "GitHub"
+      }
+    ]
+  },
+  {
+    "id": 284,
+    "title": "الإصدار الأول الرسمي من رخصة وقف الرقمية العامة (Waqf-DPL 1.0) ",
+    "category": "research",
+    "icon": "📚",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "مساهمة من ردود المجتمع",
+    "discussionUrl": "https://community.itqan.dev/d/1128",
+    "discussionNum": "1128",
+    "description": "بسم الله الرحمن الرحيم الحمد لله رب العالمين، والصلاة والسلام على نبينا محمد، وعلى آله وصحبه أجمعين. السلام عليكم ورحمة الله وبركاته، بفضل الله وتوفيقه، نُعلن اليوم إطلاق ا...",
+    "status": "reference",
+    "statusLabel": "مورد توثيقي / مسجل",
+    "ratq": true,
+    "links": [
+      {
+        "name": "مستودع WaqfTech/Waqf-license",
+        "url": "https://github.com/WaqfTech/Waqf-license/blob/main/AGENTS.md",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع WaqfTech/Waqf-license",
+        "url": "https://github.com/WaqfTech/Waqf-license",
+        "src": "GitHub"
+      }
+    ]
+  },
+  {
+    "id": 285,
+    "title": "ورقة Waraqa، أداة مفتوحة المصدر لاستخراج النصوص من الكتب العربية المصوّرة",
+    "category": "ai",
+    "icon": "👳‍♂️",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "مساهمة من ردود المجتمع",
+    "discussionUrl": "https://community.itqan.dev/d/1127",
+    "discussionNum": "1127",
+    "description": "السلام عليكم ورحمة الله وبركاته، أعلن الأخ علي فاضل عن إطلاق ورقة Waraqa ، وهي أداة لاستخراج النصوص من صور الكتب العربية المطبوعة (OCR)، متاحة برخصة Apache 2.0. تعمل الأداة...",
+    "status": "ready",
+    "statusLabel": "جاهز ومستقر",
+    "ratq": true,
+    "links": [
+      {
+        "name": "حزمة ieasybooks-org/waraqa#quick-start",
+        "url": "https://huggingface.co/ieasybooks-org/waraqa#quick-start",
+        "src": "HuggingFace"
+      },
+      {
+        "name": "مستودع ieasybooks/waraqa",
+        "url": "https://github.com/ieasybooks/waraqa",
+        "src": "GitHub"
+      }
+    ]
+  },
+  {
+    "id": 286,
+    "title": "بيانات القراءات العشر الصغرى",
+    "category": "ai",
+    "icon": "👳‍♂️",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "Mohamed ",
+    "discussionUrl": "https://community.itqan.dev/d/1124",
+    "discussionNum": "1124",
+    "description": "سلام عليكم، جزاكم الله خيرا على ما تقدمون بغير أجر لكتاب الله تعالى .... أنا اقوم ببناء تطبيق على flutter للمصحف وكنت حابب اعرف هل هناك json او اي data type للاختلافات بين ...",
+    "status": "ready",
+    "statusLabel": "جاهز ومستقر",
+    "ratq": false,
+    "links": [
+      {
+        "name": "مستودع QZTA/qiraat-api",
+        "url": "https://github.com/QZTA/qiraat-api",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع QUD-Technologies/quranic-phonemizer",
+        "url": "https://github.com/QUD-Technologies/quranic-phonemizer",
         "src": "GitHub"
       }
     ]
