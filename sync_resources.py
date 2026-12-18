@@ -184,6 +184,60 @@ def update_index_html(resources):
     except Exception as e:
         print(f"Notice: Failed to embed resources into index.html: {e}", file=sys.stderr)
 
+def extract_date_str(iso_str):
+    """Safely extracts YYYY-MM-DD from an ISO-8601 timestamp string."""
+    if not iso_str or not isinstance(iso_str, str):
+        return ""
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})", iso_str.strip())
+    return m.group(1) if m else ""
+
+def backfill_missing_dates(existing):
+    """
+    Safely populates missing 'date' (YYYY-MM-DD) fields on existing resources
+    from community.itqan.dev without modifying or deleting any other field or item.
+    """
+    missing = {str(item.get("discussionNum")): item for item in existing if item.get("discussionNum") and not item.get("date")}
+    if not missing:
+        return 0
+
+    print(f"Backfilling publication dates for {len(missing)} resources from Itqan Community...")
+    filled = 0
+
+    # Fast paginated sweep across discussions API (50 per page)
+    offset = 0
+    max_pages = 40
+    for _ in range(max_pages):
+        if not missing:
+            break
+        payload = api_get(f"{BASE_DISCUSSIONS_API}?sort=-createdAt&page[limit]=50&page[offset]={offset}")
+        if not payload or not payload.get("data"):
+            break
+        batch = payload.get("data", [])
+        for disc in batch:
+            did = str(disc.get("id", ""))
+            if did in missing:
+                d_str = extract_date_str(disc.get("attributes", {}).get("createdAt", ""))
+                if d_str:
+                    missing[did]["date"] = d_str
+                    del missing[did]
+                    filled += 1
+        if len(batch) < 50:
+            break
+        offset += 50
+
+    # Direct per-discussion lookup for any stragglers (e.g., archived/older IDs)
+    for did, item in list(missing.items()):
+        fetched = api_get(f"{BASE_DISCUSSIONS_API}/{did}")
+        if fetched and "data" in fetched:
+            d_str = extract_date_str(fetched["data"].get("attributes", {}).get("createdAt", ""))
+            if d_str:
+                item["date"] = d_str
+                del missing[did]
+                filled += 1
+
+    print(f"Date backfill complete: populated {filled} dates ({len(missing)} unavailable/deleted discussions).")
+    return filled
+
 def save_resources(data):
     with open(RESOURCES_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
@@ -504,10 +558,17 @@ def scan_and_update(run_health_check=True):
                 # If a post has high-value links in an untracked discussion, fetch discussion and create card!
                 disc_info = included.get(disc_id)
                 disc_title = disc_info.get("attributes", {}).get("title", "") if disc_info else ""
-                if not disc_title:
+                disc_date = extract_date_str(disc_info.get("attributes", {}).get("createdAt", "")) if disc_info else ""
+                if not disc_title or not disc_date:
                     fetched_disc = api_get(f"{BASE_DISCUSSIONS_API}/{disc_id}")
                     if fetched_disc and "data" in fetched_disc:
-                        disc_title = fetched_disc["data"].get("attributes", {}).get("title", "")
+                        f_attrs = fetched_disc["data"].get("attributes", {})
+                        if not disc_title:
+                            disc_title = f_attrs.get("title", "")
+                        if not disc_date:
+                            disc_date = extract_date_str(f_attrs.get("createdAt", ""))
+                if not disc_date:
+                    disc_date = extract_date_str(post.get("attributes", {}).get("createdAt", ""))
                 
                 if disc_title and not any(bad in disc_title for bad in EXCLUDE_TITLE_KEYWORDS):
                     analysis = ai_classify_and_summarize(disc_title, content, links)
@@ -524,6 +585,7 @@ def scan_and_update(run_health_check=True):
                         "author": "مساهمة من ردود المجتمع",
                         "discussionUrl": f"https://community.itqan.dev/d/{disc_id}",
                         "discussionNum": disc_id,
+                        "date": disc_date,
                         "description": analysis.get("summary", ""),
                         "status": st_val,
                         "statusLabel": st_lbl,
@@ -571,11 +633,16 @@ def scan_and_update(run_health_check=True):
 
         for disc in discussions:
             disc_id = str(disc["id"])
-            if disc_id in seen_discussions or disc_id in existing_by_num:
+            attrs = disc.get("attributes", {})
+            disc_date = extract_date_str(attrs.get("createdAt", ""))
+            if disc_id in existing_by_num:
+                if disc_date and not existing_by_num[disc_id].get("date"):
+                    existing_by_num[disc_id]["date"] = disc_date
+                continue
+            if disc_id in seen_discussions:
                 continue
             seen_discussions.add(disc_id)
 
-            attrs = disc.get("attributes", {})
             title = attrs.get("title", "")
             
             # Strict rejection of non-resource discussions (unless it's a workshop summary)
@@ -629,6 +696,7 @@ def scan_and_update(run_health_check=True):
                     "author": author_name,
                     "discussionUrl": f"https://community.itqan.dev/d/{disc_id}",
                     "discussionNum": disc_id,
+                    "date": disc_date,
                     "description": analysis.get("summary", ""),
                     "status": st_val,
                     "statusLabel": st_lbl,
@@ -640,6 +708,9 @@ def scan_and_update(run_health_check=True):
                 new_count += 1
                 print(f"  [+] Curated and added: {title[:40]} (#{disc_id}) -> {new_item['category']}")
 
+    # Ensure all items have their exact publication date populated
+    backfill_missing_dates(existing)
+
     # -------------------------------------------------------------
     # Stage 3: Health Check & Dead Link Pruning
     # -------------------------------------------------------------
@@ -650,4 +721,9 @@ def scan_and_update(run_health_check=True):
     print(f"Sync & Health Check complete: Curated {len(existing)} active resources.")
 
 if __name__ == "__main__":
-    scan_and_update()
+    if "--backfill-dates-only" in sys.argv:
+        items = load_existing()
+        backfill_missing_dates(items)
+        save_resources(items)
+    else:
+        scan_and_update()
