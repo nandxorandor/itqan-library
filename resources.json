@@ -8483,5 +8483,167 @@
         "src": "GitHub"
       }
     ]
+  },
+  {
+    "id": 288,
+    "title": "جليس: تكرار متباعد لحفظ القرآن بشكل جديد",
+    "category": "tools",
+    "icon": "💻",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "Mohamed Thabet",
+    "discussionUrl": "https://community.itqan.dev/d/1146",
+    "discussionNum": "1146",
+    "date": "2026-12-20",
+    "description": "السلام عليكم ورحمة الله وبركاته. يعتبر Anki أشهر برامج التكرار المتباعد. ومن أكثر ما يستخدم به دراسة الطب واللغات. قررت استخدامه منذ فترة طويلة لحفظ القرآن. خطتي كانت اعتبا...",
+    "status": "ready",
+    "statusLabel": "جاهز ومستقر",
+    "ratq": true,
+    "links": [
+      {
+        "name": "أرشيف quran-pdf-download-hafs",
+        "url": "https://archive.org/details/quran-pdf-download-hafs",
+        "src": "Archive.org"
+      },
+      {
+        "name": "api.quran.com",
+        "url": "https://api.quran.com/api/v4/chapters",
+        "src": "بوابة صوتية / API"
+      },
+      {
+        "name": "مستودع yazinsai/tilawa",
+        "url": "https://github.com/yazinsai/tilawa",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع yazinsai/tilawa",
+        "url": "https://github.com/yazinsai/tilawa/blob/main/NOTICE.md",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع microsoft/onnxruntime",
+        "url": "https://github.com/microsoft/onnxruntime",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع open-spaced-repetition/py-fsrs",
+        "url": "https://github.com/open-spaced-repetition/py-fsrs",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع google/brotli",
+        "url": "https://github.com/google/brotli",
+        "src": "GitHub"
+      }
+    ]
+  },
+  {
+    "id": 289,
+    "title": "تلقين: تطبيق مفتوح المصدر لمتابعة التلاوة كلمةً كلمة برواية ورش عن نافع.",
+    "category": "tools",
+    "icon": "💻",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "سليم",
+    "discussionUrl": "https://community.itqan.dev/d/1144",
+    "discussionNum": "1144",
+    "date": "2026-12-20",
+    "description": "السلام عليكم ورحمة الله وبركاته، نضع بين أيديكم «تلقين - Talqin» : تطبيق مجاني ومفتوح المصدر لتلاوة القرآن وحفظه ومراجعته برواية ورش عن نافع . يسمعك وأنت تتلو، ويتابعك كلمة...",
+    "status": "ready",
+    "statusLabel": "جاهز ومستقر",
+    "ratq": true,
+    "links": [
+      {
+        "name": "مستودع TalqinApp/talqin-app",
+        "url": "https://github.com/TalqinApp/talqin-app",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع TalqinApp/talqin-api",
+        "url": "https://github.com/TalqinApp/talqin-api",
+        "src": "GitHub"
+      },
+      {
+        "name": "حزمة TalqinApp/talqin-zipformer-warsh",
+        "url": "https://huggingface.co/TalqinApp/talqin-zipformer-warsh",
+        "src": "HuggingFace"
+      },
+      {
+        "name": "حزمة TalqinApp/warsh-recitations",
+        "url": "https://huggingface.co/datasets/TalqinApp/warsh-recitations",
+        "src": "HuggingFace"
+      }
+    ]
+  },
+  {
+    "id": 290,
+    "title": "أساس مصطلح \"التلعيب القِيَمي\": قراءة شرعية وفلسفية ومنهجية للتطبيقات القرآنية.",
+    "category": "tools",
+    "icon": "💻",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "طارق باصديق",
+    "discussionUrl": "https://community.itqan.dev/d/1141",
+    "discussionNum": "1141",
+    "date": "2026-12-20",
+    "description": "استكمالاً لمقالنا الأول على مجتمع إتقان، واستجابةً لتساؤلات المطورين والمربين حول التأصيل الشرعي والفلسفي والمنهجي.. يسرُّنا أن نقدّم هنا خلاصة مركّزة وشاملة لـ \"الندوة الت...",
+    "status": "reference",
+    "statusLabel": "مورد توثيقي / مسجل",
+    "ratq": true,
+    "links": [
+      {
+        "name": "مشاهدة تسجيل الورشة (YouTube)",
+        "url": "http://www.youtube.com/watch?v=HLdXg_g6lbc",
+        "src": "فيديو مسجل"
+      },
+      {
+        "name": "مشاهدة تسجيل الورشة (YouTube)",
+        "url": "http://www.youtube.com/watch?v=chHJvyfTK2c",
+        "src": "فيديو مسجل"
+      },
+      {
+        "name": "مشاهدة تسجيل الورشة (YouTube)",
+        "url": "http://www.youtube.com/watch?v=BhuiurYgCHY",
+        "src": "فيديو مسجل"
+      },
+      {
+        "name": "مشاهدة تسجيل الورشة (YouTube)",
+        "url": "https://www.youtube.com/watch?v=HLdXg_g6lbc",
+        "src": "فيديو مسجل"
+      },
+      {
+        "name": "مشاهدة تسجيل الورشة (YouTube)",
+        "url": "https://www.youtube.com/watch?v=chHJvyfTK2c",
+        "src": "فيديو مسجل"
+      },
+      {
+        "name": "مشاهدة تسجيل الورشة (YouTube)",
+        "url": "https://www.youtube.com/watch?v=BhuiurYgCHY",
+        "src": "فيديو مسجل"
+      }
+    ]
+  },
+  {
+    "id": 291,
+    "title": "أول مبادرة بحثية لكشف هلوسة الذكاء الاصطناعي بالمحتوى القرآني | IslamicEval",
+    "category": "tools",
+    "icon": "💻",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "محمد شريف",
+    "discussionUrl": "https://community.itqan.dev/d/90",
+    "discussionNum": "90",
+    "date": "2025-11-10",
+    "description": "شهدت فاعلية ArabicNLP 2025 مهمة IslamicEval المشتركة ، وهي أول مبادرة بحثية جماعية تُركز على تقييم أداء النماذج اللغوية في التعامل مع المحتوى الإسلامي، وقياس قدرة هذه النما...",
+    "status": "reference",
+    "statusLabel": "مورد توثيقي / مسجل",
+    "ratq": false,
+    "links": [
+      {
+        "name": "الورقة البحثية المنشورة (PDF)",
+        "url": "https://aclanthology.org/2025.arabicnlp-sharedtasks.67.pdf",
+        "src": "ورقة علمية"
+      }
+    ]
   }
 ]
