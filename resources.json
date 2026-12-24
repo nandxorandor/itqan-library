@@ -8691,5 +8691,51 @@
         "src": "ورقة علمية"
       }
     ]
+  },
+  {
+    "id": 294,
+    "title": "«الكتاب للأطفال»: شيخ كرتوني يحفّظ الصغار القرآن بطريقة الكتاتيب",
+    "category": "tools",
+    "icon": "💻",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": " iPhoneIslam Tarek Mansour",
+    "discussionUrl": "https://community.itqan.dev/d/1163",
+    "discussionNum": "1163",
+    "date": "2026-12-23",
+    "description": "بعد المغرب بقليل. يوسف، ست سنوات، يجلس على طرف السرير والهاتف بين يديه. على الشاشة شيخ كرتوني يبتسم وينتظر. الكلمات مغطّاة، فهذه المرة من الحفظ. يبدأ يوسف. كلما نطق كلمة ان...",
+    "status": "reference",
+    "statusLabel": "مورد توثيقي / مسجل",
+    "ratq": true,
+    "links": [
+      {
+        "name": "مشاهدة تسجيل الورشة (YouTube)",
+        "url": "https://www.youtube.com/watch?v=1_CpWIR3jn8",
+        "src": "فيديو مسجل"
+      }
+    ]
+  },
+  {
+    "id": 295,
+    "title": "كاف لوحة مفاتيح عربية ذكية: نسخة تجريبية متاحة للجميع",
+    "category": "tools",
+    "icon": "💻",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "mibrahimdev",
+    "discussionUrl": "https://community.itqan.dev/d/1159",
+    "discussionNum": "1159",
+    "date": "2026-12-23",
+    "description": "يسعدني إتاحة النسخة التجريبية للجميع، يمكنكم تحميلها من هنا: https://play.google.com/store/apps/details?id=com.mibrahimdev.kaf",
+    "status": "reference",
+    "statusLabel": "مورد توثيقي / مسجل",
+    "ratq": true,
+    "links": [
+      {
+        "name": "مشاهدة تسجيل الورشة (YouTube)",
+        "url": "https://www.youtube.com/watch?v=AZbaztoUm8o",
+        "src": "فيديو مسجل"
+      }
+    ]
   }
 ]
