@@ -9078,5 +9078,84 @@
         "src": "GitHub"
       }
     ]
+  },
+  {
+    "id": 308,
+    "title": "مبادرة رمضان الأثر (٢) ١٤٤٨ هـ | فتح باب اقتراح التحدّيات التقنية القرآنية",
+    "category": "tools",
+    "icon": "💻",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "إدارة المجتمع",
+    "discussionUrl": "https://community.itqan.dev/d/1184",
+    "discussionNum": "1184",
+    "date": "2026-12-27",
+    "description": "السلام عليكم جميعًا، نطلق في مجتمع إتقان النسخة الثانية من مبادرة «رمضان الأثر» لتطوير حلول تقنية لمشكلات تواجه مطوّري التطبيقات القرآنية ومستخدميها. نعرض عليكم عشرة تحدّيا...",
+    "status": "beta",
+    "statusLabel": "تجريبي قيد التطوير",
+    "ratq": true,
+    "links": [
+      {
+        "name": "مستودع omarhfs34-ops/siraj-tashih-tilawa",
+        "url": "https://github.com/omarhfs34-ops/siraj-tashih-tilawa",
+        "src": "GitHub"
+      }
+    ]
+  },
+  {
+    "id": 309,
+    "title": "WalawAya: ورقة بحثية للتعرف الآلي وكشف أخطاء التلاوة والتجويد دون إنترنت.",
+    "category": "ai",
+    "icon": "👳‍♂️",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "رقية بورية",
+    "discussionUrl": "https://community.itqan.dev/d/1181",
+    "discussionNum": "1181",
+    "date": "2026-12-27",
+    "description": "قبل أيام، شاركتني إحدى الزميلات ورقة بحثية جديدة اسمها: WalawAya: A Resource-Constrained End-to-End ASR Framework for On-Device Detection of Quranic Recitation and Tajweed ...",
+    "status": "reference",
+    "statusLabel": "مورد توثيقي / مسجل",
+    "ratq": false,
+    "links": [
+      {
+        "name": "الورقة البحثية المنشورة (PDF)",
+        "url": "https://arxiv.org/pdf/2612.29162",
+        "src": "ورقة علمية"
+      }
+    ]
+  },
+  {
+    "id": 310,
+    "title": "مهارة لمكتبة الأيقونات الإسلامية `islamicons",
+    "category": "tools",
+    "icon": "💻",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "كمال ياسر",
+    "discussionUrl": "https://community.itqan.dev/d/1180",
+    "discussionNum": "1180",
+    "date": "2026-12-27",
+    "description": "السلام عليكم ورحمة الله وبركاته، نشر الأخ @nureddinhaji أمس مكتبة الأيقونات الإسلامية islamicons ، وهي مشروع مفتوح المصدر برخصة MIT يضم 264 أيقونة SVG مرسومة بمعيار واحد عل...",
+    "status": "ready",
+    "statusLabel": "جاهز ومستقر",
+    "ratq": true,
+    "links": [
+      {
+        "name": "مستودع kamalyaser31/islamicons-skill",
+        "url": "https://github.com/kamalyaser31/islamicons-skill",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع nureddinhaji/islamicons.git",
+        "url": "https://github.com/nureddinhaji/islamicons.git",
+        "src": "GitHub"
+      },
+      {
+        "name": "مستودع nureddinhaji/islamicons",
+        "url": "https://github.com/nureddinhaji/islamicons",
+        "src": "GitHub"
+      }
+    ]
   }
 ]
