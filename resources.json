@@ -9157,5 +9157,33 @@
         "src": "GitHub"
       }
     ]
+  },
+  {
+    "id": 311,
+    "title": "آيات القرآن الكريم برواية ورش",
+    "category": "tools",
+    "icon": "💻",
+    "license": "مفتوح المصدر",
+    "metric": "مورد تقني معتمد",
+    "author": "mohamed2394",
+    "discussionUrl": "https://community.itqan.dev/d/1186",
+    "discussionNum": "1186",
+    "date": "2026-12-28",
+    "description": "الحمد لله الذي بنعمته تتم الصالحات. (English below) بفضل الله، ننشر اليوم «آيات القرآن الكريم برواية ورش»، وهي مجموعة بيانات صوتية مفتوحة لتلاوة القرآن الكريم برواية ورش عن...",
+    "status": "ready",
+    "statusLabel": "جاهز ومستقر",
+    "ratq": true,
+    "links": [
+      {
+        "name": "حزمة holool-ai/warsh-quran-ayahs",
+        "url": "https://huggingface.co/datasets/holool-ai/warsh-quran-ayahs",
+        "src": "HuggingFace"
+      },
+      {
+        "name": "مستودع holool/warsh-quran-ayahs",
+        "url": "https://github.com/holool/warsh-quran-ayahs",
+        "src": "GitHub"
+      }
+    ]
   }
 ]
